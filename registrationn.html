@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Java Course Registration</title>
+<title>Java Course Portal</title>
 
 <style>
 * {
@@ -17,75 +17,57 @@ body {
     font-family: Arial, sans-serif;
     background: #edf2f8;
     color: #26364a;
-    min-height: 100vh;
 }
 
 header {
     background: #12366a;
     color: white;
-    padding: 30px 15px;
+    padding: 25px;
     text-align: center;
 }
 
-header h1 {
-    font-size: 30px;
-    margin-bottom: 10px;
-}
-
-header p {
-    color: #d8e5f5;
-}
-
 .container {
-    max-width: 700px;
+    max-width: 1100px;
     background: white;
-    margin: 40px auto;
-    padding: 35px;
+    margin: 30px auto;
+    padding: 30px;
     border-radius: 12px;
     box-shadow: 0 5px 25px #00000012;
 }
 
 h2 {
     color: #12366a;
-    margin-bottom: 25px;
-    text-align: center;
+    margin-bottom: 20px;
 }
 
 .form-group {
-    margin-bottom: 19px;
+    margin-bottom: 18px;
 }
 
 label {
     display: block;
     font-weight: bold;
-    font-size: 14px;
     margin-bottom: 8px;
 }
 
-input, textarea {
+input {
     width: 100%;
-    padding: 13px;
+    padding: 12px;
     border: 1px solid #cbd5e1;
     border-radius: 6px;
     font-size: 15px;
 }
 
-input:focus, textarea:focus {
-    outline: none;
-    border-color: #2466b5;
-}
-
 button {
-    width: 100%;
     background: #174b8b;
     color: white;
-    padding: 14px;
+    padding: 13px;
     border: none;
     border-radius: 6px;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: bold;
     cursor: pointer;
-    margin-top: 12px;
+    margin-top: 10px;
 }
 
 button:hover {
@@ -93,13 +75,55 @@ button:hover {
 }
 
 .error {
-    color: #c62828;
-    font-size: 13px;
-    margin-top: 12px;
-    text-align: center;
+    color: red;
+    margin-top: 10px;
 }
 
+#dashboardPage,
 #coursePage {
+    display: none;
+}
+
+.dashboard-layout {
+    display: flex;
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.sidebar {
+    width: 220px;
+    flex-shrink: 0;
+    background: #12366a;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.sidebar h3 {
+    color: white;
+    margin-bottom: 20px;
+}
+
+.sidebar button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: #24538a;
+    margin-bottom: 12px;
+}
+
+.sidebar button:hover {
+    background: #3973b4;
+}
+
+.dashboard-content {
+    flex: 1;
+    min-width: 0;
+    background: #f8fafc;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+.section {
     display: none;
 }
 
@@ -113,8 +137,6 @@ button:hover {
 
 .course-banner h2 {
     color: white;
-    text-align: left;
-    margin-bottom: 10px;
 }
 
 .course-section {
@@ -126,15 +148,14 @@ button:hover {
     margin-bottom: 12px;
 }
 
-.course-section p {
-    line-height: 1.7;
+.course-section p,
+.course-section li {
+    line-height: 1.8;
     color: #526176;
 }
 
 .course-section ul {
     padding-left: 22px;
-    line-height: 2;
-    color: #526176;
 }
 
 .details {
@@ -144,13 +165,11 @@ button:hover {
     line-height: 2;
 }
 
-.details a {
+.material-link {
+    display: block;
+    margin: 10px 0;
     color: #174b8b;
     overflow-wrap: anywhere;
-}
-
-#uploadMessage {
-    margin-top: 12px;
 }
 
 .back-btn {
@@ -161,17 +180,20 @@ footer {
     text-align: center;
     color: #7b8796;
     padding: 20px;
-    font-size: 13px;
 }
 
-@media(max-width: 600px) {
+@media(max-width: 650px) {
     .container {
-        margin: 20px 12px;
-        padding: 23px;
+        margin: 15px;
+        padding: 20px;
     }
 
-    header h1 {
-        font-size: 23px;
+    .dashboard-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
     }
 }
 </style>
@@ -180,12 +202,11 @@ footer {
 <body>
 
 <header>
-    <h1>COURSE REGISTRATION</h1>
-    <p>Official Student Enrollment Portal</p>
+    <h1>JAVA COURSE REGISTRATION</h1>
+    <p>Official Student Learning Portal</p>
 </header>
 
-
-<!-- PAGE 1: STUDENT REGISTRATION -->
+<!-- REGISTRATION PAGE -->
 
 <div class="container" id="registrationPage">
 
@@ -214,14 +235,12 @@ footer {
         <div class="form-group">
             <label>Create Password</label>
             <input type="password" id="password"
-                   placeholder="Create a password"
                    minlength="8" required>
         </div>
 
         <div class="form-group">
             <label>Confirm Password</label>
             <input type="password" id="confirmPassword"
-                   placeholder="Confirm your password"
                    minlength="8" required>
         </div>
 
@@ -232,8 +251,111 @@ footer {
     </form>
 </div>
 
+<!-- STUDENT DASHBOARD -->
 
-<!-- PAGE 2: JAVA COURSE INFORMATION -->
+<div class="container" id="dashboardPage">
+
+    <h2>Student Dashboard</h2>
+
+    <p>Welcome, <strong id="dashboardName"></strong></p>
+
+    <div class="dashboard-layout">
+
+        <!-- LEFT SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <h3>MY DASHBOARD</h3>
+
+            <button onclick="showSection('homeSection')">
+                Dashboard
+            </button>
+
+            <button onclick="showSection('profileSection')">
+                My Profile
+            </button>
+
+            <button onclick="openCourse()">
+                My Course
+            </button>
+
+            <button onclick="showSection('materialsSection')">
+                Study Materials
+            </button>
+
+            <button onclick="showSection('adminSection')">
+                Admin Upload
+            </button>
+
+        </aside>
+
+        <!-- RIGHT CONTENT -->
+
+        <main class="dashboard-content">
+
+            <div id="homeSection" class="section">
+                <h2>Welcome to Your Dashboard</h2>
+                <p>
+                    Access your Java course, profile and
+                    available study materials using the
+                    navigation menu.
+                </p>
+            </div>
+
+            <div id="profileSection" class="section">
+
+                <h2>My Profile</h2>
+
+                <div class="details">
+                    <p>Name: <span id="profileName"></span></p>
+                    <p>Email: <span id="profileEmail"></span></p>
+                    <p>Course: Java Programming</p>
+                </div>
+
+            </div>
+
+            <div id="materialsSection" class="section">
+
+                <h2>Available Study Materials</h2>
+
+                <p>Access the materials provided for your course.</p>
+
+                <div id="dashboardMaterials" class="details">
+                    <p>No materials uploaded yet.</p>
+                </div>
+
+            </div>
+
+            <!-- ADMIN UPLOAD SECTION -->
+
+            <div id="adminSection" class="section">
+
+                <h2>Admin Material Upload</h2>
+
+                <p>
+                    Select Java notes, PDFs, presentations
+                    or other learning files.
+                </p>
+
+                <div class="form-group">
+                    <label>Select Learning Materials</label>
+                    <input type="file" id="materialFile" multiple>
+                </div>
+
+                <button onclick="uploadMaterial()">
+                    UPLOAD MATERIALS
+                </button>
+
+                <p id="uploadMessage"></p>
+
+            </div>
+
+        </main>
+
+    </div>
+</div>
+
+<!-- JAVA COURSE PAGE -->
 
 <div class="container" id="coursePage">
 
@@ -248,28 +370,33 @@ footer {
     </div>
 
     <div class="course-section">
+
         <h3>Student Details</h3>
 
         <div class="details">
-            <p><strong>Name:</strong> <span id="studentName"></span></p>
-            <p><strong>Email:</strong> <span id="studentEmail"></span></p>
-            <p><strong>Course:</strong> Java Programming</p>
+            <p>Name: <span id="studentName"></span></p>
+            <p>Email: <span id="studentEmail"></span></p>
+            <p>Course: Java Programming</p>
         </div>
+
     </div>
 
     <div class="course-section">
+
         <h3>About the Course</h3>
 
         <p>
-            Java is a powerful, object-oriented programming
+            Java is a powerful object-oriented programming
             language used to develop desktop applications,
             web applications, enterprise software and Android
             applications. This course introduces students to
             Java from the fundamentals.
         </p>
+
     </div>
 
     <div class="course-section">
+
         <h3>Course Curriculum</h3>
 
         <ul>
@@ -285,9 +412,11 @@ footer {
             <li>Multithreading</li>
             <li>Mini Projects using Java</li>
         </ul>
+
     </div>
 
     <div class="course-section">
+
         <h3>Learning Objectives</h3>
 
         <ul>
@@ -296,86 +425,37 @@ footer {
             <li>Understand object-oriented programming.</li>
             <li>Build basic Java applications.</li>
         </ul>
+
     </div>
 
     <div class="course-section">
+
         <h3>Course Information</h3>
 
         <div class="details">
-            <p><strong>Course:</strong> Java Programming</p>
-            <p><strong>Level:</strong> Beginner to Intermediate</p>
-            <p><strong>Mode:</strong> Online Learning</p>
-            <p><strong>Language:</strong> English</p>
-        </div>
-    </div>
-
-
-    <!-- LEARNING MATERIAL UPLOAD -->
-
-    <div class="course-section">
-
-        <h3>Learning Materials</h3>
-
-        <p>
-            Upload and access Java learning resources,
-            notes, presentations and practice documents.
-        </p>
-
-        <div class="details">
-
-            <div class="form-group">
-                <label>Choose Learning Material</label>
-
-                <input
-    type="file"
-    id="materialFile"
-    multiple
->
-                >
-            </div>
-
-            <button type="button" onclick="uploadMaterial()">
-                UPLOAD MATERIAL
-            </button>
-
-            <p id="uploadMessage"></p>
-
-        </div>
-
-        <h3 style="margin-top:25px;">
-            Available Study Materials
-        </h3>
-
-        <div id="materialList" class="details">
-            <p>No materials uploaded yet.</p>
+            <p>Course: Java Programming</p>
+            <p>Level: Beginner to Intermediate</p>
+            <p>Mode: Online Learning</p>
+            <p>Language: English</p>
         </div>
 
     </div>
 
-    <button type="button"
-            onclick="alert('Course information viewed successfully!')">
-        FINISH
-    </button>
-
-    <button class="back-btn"
-            type="button"
-            onclick="goBack()">
-        BACK TO REGISTRATION
+    <button class="back-btn" onclick="backToDashboard()">
+        BACK TO DASHBOARD
     </button>
 
 </div>
-
 
 <footer>
     Java Course Registration Portal | All Rights Reserved
 </footer>
 
-
-<!-- JAVASCRIPT -->
-
 <script>
 
-// STUDENT REGISTRATION
+// REGISTRATION
+
+let student = {};
 
 const form = document.getElementById("registerForm");
 
@@ -402,51 +482,90 @@ form.addEventListener("submit", function(event) {
         document.getElementById("errorMessage");
 
     if (password !== confirmPassword) {
-
         errorMessage.textContent =
             "Passwords do not match. Please try again.";
-
         return;
     }
 
-    errorMessage.textContent = "";
+    student.name = firstName + " " + surname;
+    student.email = email;
 
     document.getElementById("studentName").textContent =
-        firstName + " " + surname;
+        student.name;
 
     document.getElementById("studentEmail").textContent =
-        email;
+        student.email;
 
- document.getElementById("registrationPage").style.display = "none";
+    document.getElementById("dashboardName").textContent =
+        student.name;
 
-document.getElementById("dashboardPage").style.display = "block";
+    document.getElementById("profileName").textContent =
+        student.name;
 
-document.getElementById("dashboardName").textContent =
-    firstName + " " + surname;
+    document.getElementById("profileEmail").textContent =
+        student.email;
 
-document.getElementById("profileName").textContent =
-    firstName + " " + surname;
+    document.getElementById("registrationPage").style.display =
+        "none";
 
-document.getElementById("profileEmail").textContent = email;
-});
+    document.getElementById("dashboardPage").style.display =
+        "block";
 
+    showSection("homeSection");
 
-// BACK TO REGISTRATION
-// BACK TO DASHBOARD
-
-function goBack() {
-    document.getElementById("coursePage").style.display = "none";
-    document.getElementById("dashboardPage").style.display = "block";
     window.scrollTo(0, 0);
 
+});
+
+// DASHBOARD NAVIGATION
+
+function showSection(sectionId) {
+
+    const sections = document.querySelectorAll(".section");
+
+    sections.forEach(function(section) {
+        section.style.display = "none";
+    });
+
+    document.getElementById(sectionId).style.display = "block";
+
+    if (sectionId === "materialsSection") {
+        displayMaterials();
+    }
+
+    window.scrollTo(0, 0);
 }
 
+// OPEN COURSE
 
-// LEARNING MATERIAL UPLOAD
+function openCourse() {
+
+    document.getElementById("dashboardPage").style.display =
+        "none";
+
+    document.getElementById("coursePage").style.display =
+        "block";
+
+    window.scrollTo(0, 0);
+}
+
+// BACK TO DASHBOARD
+
+function backToDashboard() {
+
+    document.getElementById("coursePage").style.display =
+        "none";
+
+    document.getElementById("dashboardPage").style.display =
+        "block";
+
+    showSection("homeSection");
+}
+
+// MATERIAL UPLOAD DEMO
 
 let materials = [];
-
-const materialURLs = [];
+let materialURLs = [];
 
 function uploadMaterial() {
 
@@ -456,92 +575,61 @@ function uploadMaterial() {
     const message =
         document.getElementById("uploadMessage");
 
-    const materialList =
-        document.getElementById("materialList");
-
     const files = Array.from(fileInput.files);
-    if (!file) {
 
-        message.textContent =
-            "Please select a file first.";
-
+    if (files.length === 0) {
+        message.textContent = "Please select files first.";
         return;
     }
 
-    if (file.size > 10 * 1024 * 1024) {
+    files.forEach(function(file) {
 
-        message.textContent =
-            "Please select a file smaller than 10 MB.";
+        const fileURL = URL.createObjectURL(file);
 
-        return;
-    }
-
-    materials.push(file);
-
-    const fileURL = URL.createObjectURL(file);
-    materialURLs.push(fileURL);
-
-    materialList.innerHTML = "";
-
-    materials.forEach(function(material, index) {
-
-        const item = document.createElement("p");
-
-        const link = document.createElement("a");
-
-        link.textContent = "📄 " + material.name;
-
-        link.href = materialURLs[index];
-
-        link.target = "_blank";
-
-        link.rel = "noopener";
-
-        item.appendChild(link);
-
-        materialList.appendChild(item);
+        materials.push(file);
+        materialURLs.push(fileURL);
 
     });
 
+    displayMaterials();
+
     message.textContent =
-        "Material added successfully!";
+        "Materials added in this browser session.";
 
     fileInput.value = "";
-
-}
-function uploadMaterial() {
-
-    // Keep your existing uploadMaterial() code here.
-
 }
 
+// DISPLAY MATERIALS
 
-// ADD THE NEW FUNCTIONS BELOW
+function displayMaterials() {
 
-function showProfile() {
-    document.getElementById("profileSection").style.display = "block";
-    document.getElementById("materialsSection").style.display = "none";
+    const dashboardMaterials =
+        document.getElementById("dashboardMaterials");
+
+    dashboardMaterials.innerHTML = "";
+
+    if (materials.length === 0) {
+        dashboardMaterials.innerHTML =
+            "<p>No materials uploaded yet.</p>";
+        return;
+    }
+
+    materials.forEach(function(file, index) {
+
+        const link = document.createElement("a");
+
+        link.className = "material-link";
+        link.textContent = file.name;
+        link.href = materialURLs[index];
+        link.target = "_blank";
+        link.rel = "noopener";
+
+        dashboardMaterials.appendChild(link);
+
+    });
+
 }
 
-function showMaterials() {
-    document.getElementById("profileSection").style.display = "none";
-    document.getElementById("materialsSection").style.display = "block";
-
-    document.getElementById("dashboardMaterials").innerHTML =
-        document.getElementById("materialList").innerHTML;
-}
-
-function showCourse() {
-    openDashboardCourse();
-}
-
-function openDashboardCourse() {
-    document.getElementById("dashboardPage").style.display = "none";
-    document.getElementById("coursePage").style.display = "block";
-    window.scrollTo(0, 0);
-}
-
-</script>
 </script>
 
 </body>
