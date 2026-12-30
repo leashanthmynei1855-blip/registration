@@ -2,10 +2,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Java Course Portal</title>
-
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#12366a">
 <style>
 * {
     margin: 0;
@@ -633,4 +635,17 @@ function displayMaterials() {
 </script>
 
 </body>
+    <script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+        navigator.serviceWorker.register("./sw.js")
+            .then(function() {
+                console.log("Service Worker Registered");
+            })
+            .catch(function(error) {
+                console.log("Service Worker Error:", error);
+            });
+    });
+}
+</script>
 </html>
