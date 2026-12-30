@@ -327,9 +327,10 @@ footer {
                 <label>Choose Learning Material</label>
 
                 <input
-                    type="file"
-                    id="materialFile"
-                    accept=".pdf,.ppt,.pptx,.doc,.docx,.txt,.java"
+    type="file"
+    id="materialFile"
+    multiple
+>
                 >
             </div>
 
@@ -416,28 +417,28 @@ form.addEventListener("submit", function(event) {
     document.getElementById("studentEmail").textContent =
         email;
 
-    document.getElementById("registrationPage").style.display =
-        "none";
+ document.getElementById("registrationPage").style.display = "none";
 
-    document.getElementById("coursePage").style.display =
-        "block";
+document.getElementById("dashboardPage").style.display = "block";
 
-    window.scrollTo(0, 0);
+document.getElementById("dashboardName").textContent =
+    firstName + " " + surname;
 
+document.getElementById("profileName").textContent =
+    firstName + " " + surname;
+
+document.getElementById("profileEmail").textContent = email;
 });
 
 
 // BACK TO REGISTRATION
+// BACK TO DASHBOARD
 
 function goBack() {
-
-    document.getElementById("coursePage").style.display =
-        "none";
-
-    document.getElementById("registrationPage").style.display =
-        "block";
-
+    document.getElementById("coursePage").style.display = "none";
+    document.getElementById("dashboardPage").style.display = "block";
     window.scrollTo(0, 0);
+
 }
 
 
@@ -458,8 +459,7 @@ function uploadMaterial() {
     const materialList =
         document.getElementById("materialList");
 
-    const file = fileInput.files[0];
-
+    const files = Array.from(fileInput.files);
     if (!file) {
 
         message.textContent =
@@ -509,7 +509,39 @@ function uploadMaterial() {
     fileInput.value = "";
 
 }
+function uploadMaterial() {
 
+    // Keep your existing uploadMaterial() code here.
+
+}
+
+
+// ADD THE NEW FUNCTIONS BELOW
+
+function showProfile() {
+    document.getElementById("profileSection").style.display = "block";
+    document.getElementById("materialsSection").style.display = "none";
+}
+
+function showMaterials() {
+    document.getElementById("profileSection").style.display = "none";
+    document.getElementById("materialsSection").style.display = "block";
+
+    document.getElementById("dashboardMaterials").innerHTML =
+        document.getElementById("materialList").innerHTML;
+}
+
+function showCourse() {
+    openDashboardCourse();
+}
+
+function openDashboardCourse() {
+    document.getElementById("dashboardPage").style.display = "none";
+    document.getElementById("coursePage").style.display = "block";
+    window.scrollTo(0, 0);
+}
+
+</script>
 </script>
 
 </body>
