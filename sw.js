@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "java-course-portal-v1";
+const CACHE_NAME = "java-course-portal-v2";
 
 const FILES_TO_CACHE = [
     "./",
@@ -64,3 +64,4 @@ self.addEventListener("fetch", function(event) {
     );
 
 });
+
