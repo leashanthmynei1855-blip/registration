@@ -1,0 +1,516 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Java Course Registration</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #edf2f8;
+    color: #26364a;
+    min-height: 100vh;
+}
+
+header {
+    background: #12366a;
+    color: white;
+    padding: 30px 15px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #d8e5f5;
+}
+
+.container {
+    max-width: 700px;
+    background: white;
+    margin: 40px auto;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px #00000012;
+}
+
+h2 {
+    color: #12366a;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.form-group {
+    margin-bottom: 19px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border-color: #2466b5;
+}
+
+button {
+    width: 100%;
+    background: #174b8b;
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 12px;
+}
+
+button:hover {
+    background: #0d3262;
+}
+
+.error {
+    color: #c62828;
+    font-size: 13px;
+    margin-top: 12px;
+    text-align: center;
+}
+
+#coursePage {
+    display: none;
+}
+
+.course-banner {
+    background: #12366a;
+    color: white;
+    padding: 25px;
+    border-radius: 9px;
+    margin-bottom: 25px;
+}
+
+.course-banner h2 {
+    color: white;
+    text-align: left;
+    margin-bottom: 10px;
+}
+
+.course-section {
+    margin-bottom: 25px;
+}
+
+.course-section h3 {
+    color: #174b8b;
+    margin-bottom: 12px;
+}
+
+.course-section p {
+    line-height: 1.7;
+    color: #526176;
+}
+
+.course-section ul {
+    padding-left: 22px;
+    line-height: 2;
+    color: #526176;
+}
+
+.details {
+    background: #f0f5fb;
+    padding: 18px;
+    border-radius: 8px;
+    line-height: 2;
+}
+
+.details a {
+    color: #174b8b;
+    overflow-wrap: anywhere;
+}
+
+#uploadMessage {
+    margin-top: 12px;
+}
+
+.back-btn {
+    background: #64748b;
+}
+
+footer {
+    text-align: center;
+    color: #7b8796;
+    padding: 20px;
+    font-size: 13px;
+}
+
+@media(max-width: 600px) {
+    .container {
+        margin: 20px 12px;
+        padding: 23px;
+    }
+
+    header h1 {
+        font-size: 23px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>COURSE REGISTRATION</h1>
+    <p>Official Student Enrollment Portal</p>
+</header>
+
+
+<!-- PAGE 1: STUDENT REGISTRATION -->
+
+<div class="container" id="registrationPage">
+
+    <h2>Student Registration</h2>
+
+    <form id="registerForm">
+
+        <div class="form-group">
+            <label>First Name</label>
+            <input type="text" id="firstName"
+                   placeholder="Enter your first name" required>
+        </div>
+
+        <div class="form-group">
+            <label>Surname</label>
+            <input type="text" id="surname"
+                   placeholder="Enter your surname" required>
+        </div>
+
+        <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="email"
+                   placeholder="Enter your email" required>
+        </div>
+
+        <div class="form-group">
+            <label>Create Password</label>
+            <input type="password" id="password"
+                   placeholder="Create a password"
+                   minlength="8" required>
+        </div>
+
+        <div class="form-group">
+            <label>Confirm Password</label>
+            <input type="password" id="confirmPassword"
+                   placeholder="Confirm your password"
+                   minlength="8" required>
+        </div>
+
+        <button type="submit">SUBMIT & CONTINUE</button>
+
+        <p class="error" id="errorMessage"></p>
+
+    </form>
+</div>
+
+
+<!-- PAGE 2: JAVA COURSE INFORMATION -->
+
+<div class="container" id="coursePage">
+
+    <h2>Welcome to Our Course</h2>
+
+    <div class="course-banner">
+        <h2>JAVA PROGRAMMING</h2>
+        <p>
+            Build your programming knowledge from basics
+            to advanced concepts.
+        </p>
+    </div>
+
+    <div class="course-section">
+        <h3>Student Details</h3>
+
+        <div class="details">
+            <p><strong>Name:</strong> <span id="studentName"></span></p>
+            <p><strong>Email:</strong> <span id="studentEmail"></span></p>
+            <p><strong>Course:</strong> Java Programming</p>
+        </div>
+    </div>
+
+    <div class="course-section">
+        <h3>About the Course</h3>
+
+        <p>
+            Java is a powerful, object-oriented programming
+            language used to develop desktop applications,
+            web applications, enterprise software and Android
+            applications. This course introduces students to
+            Java from the fundamentals.
+        </p>
+    </div>
+
+    <div class="course-section">
+        <h3>Course Curriculum</h3>
+
+        <ul>
+            <li>Introduction to Java</li>
+            <li>Variables and Data Types</li>
+            <li>Operators and Conditional Statements</li>
+            <li>Loops and Arrays</li>
+            <li>Methods and Functions</li>
+            <li>Classes and Objects</li>
+            <li>Inheritance and Polymorphism</li>
+            <li>Abstraction and Encapsulation</li>
+            <li>Exception Handling</li>
+            <li>Multithreading</li>
+            <li>Mini Projects using Java</li>
+        </ul>
+    </div>
+
+    <div class="course-section">
+        <h3>Learning Objectives</h3>
+
+        <ul>
+            <li>Understand Java programming fundamentals.</li>
+            <li>Develop logical thinking and problem-solving skills.</li>
+            <li>Understand object-oriented programming.</li>
+            <li>Build basic Java applications.</li>
+        </ul>
+    </div>
+
+    <div class="course-section">
+        <h3>Course Information</h3>
+
+        <div class="details">
+            <p><strong>Course:</strong> Java Programming</p>
+            <p><strong>Level:</strong> Beginner to Intermediate</p>
+            <p><strong>Mode:</strong> Online Learning</p>
+            <p><strong>Language:</strong> English</p>
+        </div>
+    </div>
+
+
+    <!-- LEARNING MATERIAL UPLOAD -->
+
+    <div class="course-section">
+
+        <h3>Learning Materials</h3>
+
+        <p>
+            Upload and access Java learning resources,
+            notes, presentations and practice documents.
+        </p>
+
+        <div class="details">
+
+            <div class="form-group">
+                <label>Choose Learning Material</label>
+
+                <input
+                    type="file"
+                    id="materialFile"
+                    accept=".pdf,.ppt,.pptx,.doc,.docx,.txt,.java"
+                >
+            </div>
+
+            <button type="button" onclick="uploadMaterial()">
+                UPLOAD MATERIAL
+            </button>
+
+            <p id="uploadMessage"></p>
+
+        </div>
+
+        <h3 style="margin-top:25px;">
+            Available Study Materials
+        </h3>
+
+        <div id="materialList" class="details">
+            <p>No materials uploaded yet.</p>
+        </div>
+
+    </div>
+
+    <button type="button"
+            onclick="alert('Course information viewed successfully!')">
+        FINISH
+    </button>
+
+    <button class="back-btn"
+            type="button"
+            onclick="goBack()">
+        BACK TO REGISTRATION
+    </button>
+
+</div>
+
+
+<footer>
+    Java Course Registration Portal | All Rights Reserved
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// STUDENT REGISTRATION
+
+const form = document.getElementById("registerForm");
+
+form.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const firstName =
+        document.getElementById("firstName").value.trim();
+
+    const surname =
+        document.getElementById("surname").value.trim();
+
+    const email =
+        document.getElementById("email").value.trim();
+
+    const password =
+        document.getElementById("password").value;
+
+    const confirmPassword =
+        document.getElementById("confirmPassword").value;
+
+    const errorMessage =
+        document.getElementById("errorMessage");
+
+    if (password !== confirmPassword) {
+
+        errorMessage.textContent =
+            "Passwords do not match. Please try again.";
+
+        return;
+    }
+
+    errorMessage.textContent = "";
+
+    document.getElementById("studentName").textContent =
+        firstName + " " + surname;
+
+    document.getElementById("studentEmail").textContent =
+        email;
+
+    document.getElementById("registrationPage").style.display =
+        "none";
+
+    document.getElementById("coursePage").style.display =
+        "block";
+
+    window.scrollTo(0, 0);
+
+});
+
+
+// BACK TO REGISTRATION
+
+function goBack() {
+
+    document.getElementById("coursePage").style.display =
+        "none";
+
+    document.getElementById("registrationPage").style.display =
+        "block";
+
+    window.scrollTo(0, 0);
+}
+
+
+// LEARNING MATERIAL UPLOAD
+
+let materials = [];
+
+const materialURLs = [];
+
+function uploadMaterial() {
+
+    const fileInput =
+        document.getElementById("materialFile");
+
+    const message =
+        document.getElementById("uploadMessage");
+
+    const materialList =
+        document.getElementById("materialList");
+
+    const file = fileInput.files[0];
+
+    if (!file) {
+
+        message.textContent =
+            "Please select a file first.";
+
+        return;
+    }
+
+    if (file.size > 10 * 1024 * 1024) {
+
+        message.textContent =
+            "Please select a file smaller than 10 MB.";
+
+        return;
+    }
+
+    materials.push(file);
+
+    const fileURL = URL.createObjectURL(file);
+    materialURLs.push(fileURL);
+
+    materialList.innerHTML = "";
+
+    materials.forEach(function(material, index) {
+
+        const item = document.createElement("p");
+
+        const link = document.createElement("a");
+
+        link.textContent = "📄 " + material.name;
+
+        link.href = materialURLs[index];
+
+        link.target = "_blank";
+
+        link.rel = "noopener";
+
+        item.appendChild(link);
+
+        materialList.appendChild(item);
+
+    });
+
+    message.textContent =
+        "Material added successfully!";
+
+    fileInput.value = "";
+
+}
+
+</script>
+
+</body>
+</html>
